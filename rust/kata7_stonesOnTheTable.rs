@@ -1,0 +1,31 @@
+// There are some stones on Bob's table in a row, and each of them can be red, green or blue, indicated by the characters R, G, and B.
+
+// Help Bob find the minimum number of stones he needs to remove from the table so that the stones in each pair of adjacent stones have different colors.
+
+// Examples:
+
+// "RGBRGBRGGB"   => 1
+// "RGGRGBBRGRR"  => 3
+// "RRRRGGGGBBBB" => 9
+
+fn main() {
+
+
+    fn stones_to_remove(stones: &str) -> usize {
+        let mut temp: char = 'X'; 
+        let mut count: usize = 0;
+        
+        for i in stones.chars() {
+            if i == temp {
+                count += 1;
+            }
+            temp = i;
+        }
+        
+        count
+    }
+    
+    let result = stones_to_remove("RGGRGBBRGRR");
+    println!("Conteo {result}")
+
+}
